@@ -1,4 +1,5 @@
-import { renderStr } from "./rendering";
+import { renderStr, render } from "./rendering";
+import { DayDetails } from "types/app";
 
 describe("Rendering", function () {
   it("should render strings in correct units", async function () {
@@ -51,5 +52,33 @@ describe("Rendering", function () {
     const eight = "{10:6} Easy";
     expect(renderStr(eight, "km", "km")).toEqual("10 km Easy");
     expect(renderStr(eight, "km", "mi")).toEqual("6 mi Easy");
+  });
+
+  it("translates the title into zh-TW and still expands distances", function () {
+    const day: DayDetails = {
+      title: "Recovery {5:8}",
+      desc: "",
+      tags: [],
+      dist: [5],
+      sourceUnits: "mi",
+    };
+    expect(render(day, "mi", "mi", "zh-TW")).toEqual(["恢復跑 5 mi", ""]);
+    expect(render(day, "mi", "km", "zh-TW")).toEqual(["恢復跑 8 km", ""]);
+    // English (default) is unchanged
+    expect(render(day, "mi", "mi")).toEqual(["Recovery 5 mi", ""]);
+  });
+
+  it("falls back to English for untranslated titles", function () {
+    const day: DayDetails = {
+      title: "Quantum interval {6} on the moon",
+      desc: "",
+      tags: [],
+      dist: [6],
+      sourceUnits: "mi",
+    };
+    expect(render(day, "mi", "mi", "zh-TW")).toEqual([
+      "Quantum interval 6 mi on the moon",
+      "",
+    ]);
   });
 });

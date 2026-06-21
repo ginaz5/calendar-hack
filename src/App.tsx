@@ -20,20 +20,28 @@ import {
 import { PlanDetailsCard } from "./components/PlanDetailsCard";
 import { WeekStartsOn, WeekStartsOnValues } from "./ch/datecalc";
 import WeekStartsOnPicker from "./components/WeekStartsOnPicker";
+import LanguagePicker from "./components/LanguagePicker";
 import { useMountEffect } from "./ch/hooks";
 import { Units, PlanSummary, dayOfWeek } from "types/app";
 import { getLocaleUnits } from "./ch/localize";
 import { isPlanRemoved } from "./ch/config";
+import { useTranslation } from "react-i18next";
+import i18n, { Language, detectLanguage } from "./i18n";
 
 const App = () => {
-  const [{ u, p, d, s }, setq] = useQueryParams({
+  const { t } = useTranslation();
+  const [{ u, p, d, s, l }, setq] = useQueryParams({
     u: StringParam,
     p: StringParam,
     d: DateParam,
     s: NumberParam,
+    l: StringParam,
   });
   const [selectedUnits, setSelectedUnits] = useState<Units>(
     u === "mi" || u === "km" ? u : getLocaleUnits(),
+  );
+  const [selectedLang, setSelectedLang] = useState<Language>(
+    l === "en" || l === "zh-TW" ? l : detectLanguage(navigator.language),
   );
   var [selectedPlan, setSelectedPlan] = useState(repo.find(p || ""));
   var [racePlan, setRacePlan] = useState<RacePlan | undefined>(undefined);
@@ -48,6 +56,7 @@ const App = () => {
   );
 
   useMountEffect(() => {
+    i18n.changeLanguage(selectedLang);
     initialLoad(selectedPlan, planEndDate, selectedUnits, weekStartsOn);
   });
 
@@ -64,12 +73,14 @@ const App = () => {
     plan: PlanSummary,
     date: Date,
     weekStartsOn: WeekStartsOn,
+    lang: Language = selectedLang,
   ) => {
     return {
       u: units,
       p: plan[0],
       d: date,
       s: weekStartsOn,
+      l: lang,
     };
   };
 
@@ -124,6 +135,12 @@ const App = () => {
     setq(getParams(selectedUnits, selectedPlan, planEndDate, v));
   };
 
+  const onLangChange = (lang: Language) => {
+    setSelectedLang(lang);
+    i18n.changeLanguage(lang);
+    setq(getParams(selectedUnits, selectedPlan, planEndDate, weekStartsOn, lang));
+  };
+
   function swapDates(d1: Date, d2: Date): void {
     if (racePlan) {
       const newRacePlan = swap(racePlan, d1, d2);
@@ -142,7 +159,7 @@ const App = () => {
 
   function downloadIcalHandler() {
     if (racePlan) {
-      const eventsStr = toIcal(racePlan, selectedUnits);
+      const eventsStr = toIcal(racePlan, selectedUnits, selectedLang);
       if (eventsStr) {
         download(eventsStr, "plan", "ics");
       }
@@ -151,7 +168,7 @@ const App = () => {
 
   function downloadCsvHandler() {
     if (racePlan) {
-      const eventsStr = toCsv(racePlan, selectedUnits, weekStartsOn);
+      const eventsStr = toCsv(racePlan, selectedUnits, weekStartsOn, selectedLang);
       if (eventsStr) {
         download(eventsStr, "plan", "csv");
       }
@@ -175,6 +192,12 @@ const App = () => {
         selectedPlanChangeHandler={onSelectedPlanChange}
         weekStartsOn={weekStartsOn}
       />
+      <div className="second-toolbar">
+        <LanguagePicker
+          language={selectedLang}
+          languageChangeHandler={onLangChange}
+        />
+      </div>
       {!isPlanRemoved(selectedPlan) && (
         <>
           <div className="second-toolbar">
@@ -186,8 +209,8 @@ const App = () => {
             </div>
           </div>
           <div className="second-toolbar">
-            <button className="app-button" onClick={downloadIcalHandler}>Download iCal</button>
-            <button className="app-button" onClick={downloadCsvHandler}>Download CSV</button>
+            <button className="app-button" onClick={downloadIcalHandler}>{t("downloadIcal")}</button>
+            <button className="app-button" onClick={downloadCsvHandler}>{t("downloadCsv")}</button>
             <UndoButton
               disabled={undoHistory.length <= 1}
               undoHandler={undoHandler}
@@ -205,13 +228,13 @@ const App = () => {
       <div className="main-ui">
         {isPlanRemoved(selectedPlan) ? (
           <div className="plan-removed-message">
-            <h2>THIS PLAN HAS BEEN REMOVED</h2>
-            <p>Human Kinetics, publisher of the book this plan comes from, has requested the removal of this plan.</p>
-            <p>This makes me sad, I love these books and I know you do too.</p>
-            <p>It's disappointing.</p>
-            <p>But if they don't want to be here then they shouldn't be.</p>
-            <p>No point in dwelling on it.</p>
-            <p>Go for a run.</p>
+            <h2>{t("planRemoved.heading")}</h2>
+            <p>{t("planRemoved.p1")}</p>
+            <p>{t("planRemoved.p2")}</p>
+            <p>{t("planRemoved.p3")}</p>
+            <p>{t("planRemoved.p4")}</p>
+            <p>{t("planRemoved.p5")}</p>
+            <p>{t("planRemoved.p6")}</p>
             <br/>
             <p>• Advanced Marathoning, Third Edition</p>
             <p>• Advanced Marathoning, Fourth Edition</p>

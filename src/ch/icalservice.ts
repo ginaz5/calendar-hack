@@ -3,13 +3,19 @@ import { addDays } from "date-fns";
 import { RacePlan } from "./dategrid";
 import { getWeekDistance, render, renderDist } from "./rendering";
 import { Units } from "types/app";
+import i18n, { Language } from "../i18n";
 
 // public for testing
 export function toDate(d: Date): [number, number, number] {
   return [d.getFullYear(), 1 + d.getMonth(), d.getDate()];
 }
 
-export function toIcal(plan: RacePlan, units: Units): string | undefined {
+export function toIcal(
+  plan: RacePlan,
+  units: Units,
+  lang: Language = "en",
+): string | undefined {
+  const t = i18n.getFixedT(lang, "ui");
   const events = new Array<EventAttributes>();
   let weekDesc = null;
   let weeks = plan.dateGrid.weeks;
@@ -17,12 +23,12 @@ export function toIcal(plan: RacePlan, units: Units): string | undefined {
     const currWeek = weeks[i];
     const distance = getWeekDistance(currWeek, units);
     if (i === weeks.length - 1) {
-      weekDesc = "Final Training Week!";
+      weekDesc = t("export.finalWeek");
     } else {
-      weekDesc = `Training Week ${1 + i}`;
+      weekDesc = t("export.trainingWeek", { num: 1 + i });
     }
     if (distance[0] > 0) {
-      weekDesc += " Distance: " + renderDist(distance, units, units);
+      weekDesc += " " + t("export.distance") + " " + renderDist(distance, units, units);
     }
     events.push({
       title: weekDesc,
@@ -34,7 +40,7 @@ export function toIcal(plan: RacePlan, units: Units): string | undefined {
     for (var j = 0; j < currWeek.days.length; j++) {
       const currWorkout = currWeek.days[j];
       if (currWorkout.event) {
-        let [title, desc] = render(currWorkout.event, plan.sourceUnits, units);
+        let [title, desc] = render(currWorkout.event, plan.sourceUnits, units, lang);
         desc = desc.replace(/(\r\n|\n|\r)/gm, "\n");
         // if desc is not set, use title
         if (desc.replace(/\s/g, "") === "") {

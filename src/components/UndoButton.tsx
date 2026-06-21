@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 
 interface Props {
   undoHandler: () => void;
@@ -5,12 +6,13 @@ interface Props {
 }
 
 const UndoButton = ({ undoHandler, disabled }: Props) => {
+  const { t } = useTranslation();
 
   const onClick = () => {
     undoHandler();
   };
   return (
-      <button className="app-button" onClick={onClick} disabled={disabled}> Undo </button>
+      <button className="app-button" onClick={onClick} disabled={disabled}> {t("undo")} </button>
   );
 };
 

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { renderDist, getWeekDistance } from "../ch/rendering";
 import StartIcon from "../svg/icons02/start.svg";
 import FinishIcon from "../svg/icons02/finish.svg";
@@ -22,19 +23,20 @@ export const WeekSummary = ({
   isLastWeek,
   isHighestMileage,
 }: Props) => {
+  const { t } = useTranslation();
   const distance = getWeekDistance(week, units);
   return (
     <div className="week-summary" key={"week:" + week.weekNum}>
       <p>
-        <strong>{`Week ${1 + week.weekNum}`}</strong>
+        <strong>{t("weekLabel", { num: 1 + week.weekNum })}</strong>
       </p>
       {distance[0] > 0 && <p>{renderDist(distance, units, units)}</p>}
-      {isFirstWeek && <img src={StartIcon} alt={"Start"} />}
-      {isLastWeek && <img src={FinishIcon} alt="Finish" />}
-      {isHighestMileage && <img src={HighMileageIcon} alt="Highest Mileage" />}
+      {isFirstWeek && <img src={StartIcon} alt={t("start")} />}
+      {isLastWeek && <img src={FinishIcon} alt={t("finish")} />}
+      {isHighestMileage && <img src={HighMileageIcon} alt={t("highestMileage")} />}
       {isHighestMileage && (
         <p>
-          <small>Highest Mileage</small>
+          <small>{t("highestMileage")}</small>
         </p>
       )}
     </div>

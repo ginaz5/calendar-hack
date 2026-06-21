@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { DateControl } from "./DateControl";
 import PlanPicker from "./PlanPicker";
 import { PlanSummary } from "types/app";
@@ -20,6 +21,7 @@ const PlanAndDate = ({
   dateChangeHandler,
   weekStartsOn,
 }: Props) => {
+  const { t } = useTranslation();
   return (
     <div className="plan-and-date">
       <PlanPicker
@@ -27,7 +29,7 @@ const PlanAndDate = ({
         selectedPlan={selectedPlan}
         planChangeHandler={selectedPlanChangeHandler}
       />
-      <h3>ending on</h3>
+      <h3>{t("endingOn")}</h3>
       <DateControl
         selectedDate={selectedDate}
         onDateChanged={dateChangeHandler}
