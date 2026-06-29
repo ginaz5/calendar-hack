@@ -21,8 +21,15 @@ export function normalizeTitle(raw: string): string {
 // Falls back to the original English string when there is no translation or
 // when the translation's placeholder count does not match (so distances are
 // never dropped).
+// Multi-line strings (e.g. structured workout descriptions) are translated
+// line-by-line so each component can be looked up individually.
 export function translateTitle(raw: string, lang: Language): string {
   if (lang === "en" || !raw) return raw;
+
+  // Handle multi-line descriptions: translate each line independently.
+  if (raw.includes("\n")) {
+    return raw.split("\n").map((line) => translateTitle(line, lang)).join("\n");
+  }
 
   const dict = dictionaries[lang];
   if (!dict) return raw;

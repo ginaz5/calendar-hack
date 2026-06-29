@@ -145,4 +145,80 @@ export const workoutsZhTW: Record<string, string> = {
   "12-13 mile Aerobic Run {}": "12-13 英里有氧跑 {}",
   "5K goal race {}": "5K 目標賽 {}",
   "10K race": "10 公里賽",
+
+  // --- Hansons structured workout components (description lines) ---
+  "{} Warm Up": "{} 熱身",
+  "{} Cool Down": "{} 緩和",
+  "{} Tempo @ Goal MP": "{} 節奏跑 @ 目標馬拉松配速",
+  "{} @ HMP": "{} @ 半馬配速",
+  "{} Shakeout Run": "{} 輕鬆抖腿跑",
+
+  // Fixed-distance interval description lines
+  "12 x 400m @ 5k-10k Pace w. 400m jog rest": "12 x 400m @ 5k-10k 配速，400m 慢跑恢復",
+  "12 x 400m @ 5k-10k pace w. 400m jog rest": "12 x 400m @ 5k-10k 配速，400m 慢跑恢復",
+  "8 x 600m @ 5k-10k Pace w. 400m jog rest": "8 x 600m @ 5k-10k 配速，400m 慢跑恢復",
+  "8 x 600m @ 5k-10k pace w. 400m jog rest": "8 x 600m @ 5k-10k 配速，400m 慢跑恢復",
+  "6 x 800m @ 5k-10k Pace w. 400m jog rest": "6 x 800m @ 5k-10k 配速，400m 慢跑恢復",
+  "6 x 800m @ 5k-10k pace w. 400m jog rest": "6 x 800m @ 5k-10k 配速，400m 慢跑恢復",
+  "4 x 1200m @ 5k-10k Pace w. 400m jog rest": "4 x 1200m @ 5k-10k 配速，400m 慢跑恢復",
+  "4 x 1200m @ 5k-10k pace w. 600m jog rest": "4 x 1200m @ 5k-10k 配速，600m 慢跑恢復",
+  "5 x 1k @ 5k-10k pace w. 600m jog rest": "5 x 1k @ 5k-10k 配速，600m 慢跑恢復",
+  "5 x 1km @ 5k-10k Pace w. 400m jog rest": "5 x 1km @ 5k-10k 配速，400m 慢跑恢復",
+
+  // Variable-distance interval description lines (with token)
+  "3 x {} @ 5k-10k Pace w. 800m jog rest": "3 x {} @ 5k-10k 配速，800m 慢跑恢復",
+  "3 x {} @ 5k-10k pace w. 800m jog rest": "3 x {} @ 5k-10k 配速，800m 慢跑恢復",
+  "2 x {} @ 10k pace w. {} jog rest": "2 x {} @ 10k 配速，{} 慢跑恢復",
+  "3 x {} @ 10k pace w. 800m jog rest": "3 x {} @ 10k 配速，800m 慢跑恢復",
+  "4 x {} @ 10k pace w. 800m jog rest": "4 x {} @ 10k 配速，800m 慢跑恢復",
+  "6 x {} @ 10k pace w. 400m jog rest": "6 x {} @ 10k 配速，400m 慢跑恢復",
+  "2 x {} @ HMP -10s w. {} jog rest": "2 x {} @ 半馬配速 -10s，{} 慢跑恢復",
+  "3 x {} @ HMP -10s w. 800m jog rest": "3 x {} @ 半馬配速 -10s，800m 慢跑恢復",
+  "4 x {} @ HMP -10s w. 800m jog rest": "4 x {} @ 半馬配速 -10s，800m 慢跑恢復",
+  "6 x {} @ HMP -10s w. 400m jog rest": "6 x {} @ 半馬配速 -10s，400m 慢跑恢復",
+  "2 x {} @ MP - 10s w. {} jog rest": "2 x {} @ 馬拉松配速 -10s，{} 慢跑恢復",
+  "3 x {} @ MP - 10s w. 800m jog rest": "3 x {} @ 馬拉松配速 -10s，800m 慢跑恢復",
+  "4 x {} @ MP - 10s w. 800m jog rest": "4 x {} @ 馬拉松配速 -10s，800m 慢跑恢復",
+  "6 x {} @ MP - 10s w. 400m jog rest": "6 x {} @ 馬拉松配速 -10s，400m 慢跑恢復",
+
+  // --- Hansons compound titles ---
+  // Speed: fixed-distance intervals [3 tokens: WU, CD, total]
+  "{} Warm Up, 12 x 400m @ 5k-10k Pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，12 x 400m @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 12 x 400m @ 5k-10k pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，12 x 400m @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 8 x 600m @ 5k-10k Pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，8 x 600m @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 8 x 600m @ 5k-10k pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，8 x 600m @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 6 x 800m @ 5k-10k Pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，6 x 800m @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 6 x 800m @ 5k-10k pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，6 x 800m @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 4 x 1200m @ 5k-10k Pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，4 x 1200m @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 4 x 1200m @ 5k-10k pace w. 600m jog rest, {} Cool Down, ({})": "{} 熱身，4 x 1200m @ 5k-10k 配速，600m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 5 x 1k @ 5k-10k pace w. 600m jog rest, {} Cool Down, ({})": "{} 熱身，5 x 1k @ 5k-10k 配速，600m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 5 x 1km @ 5k-10k Pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，5 x 1km @ 5k-10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+
+  // Speed: variable-distance intervals [4 tokens: WU, interval-dist, CD, total]
+  "{} Warm Up, 3 x {} @ 5k-10k Pace w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，3 x {} @ 5k-10k 配速，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 3 x {} @ 5k-10k pace w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，3 x {} @ 5k-10k 配速，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 3 x {} @ 10k pace w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，3 x {} @ 10k 配速，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 3 x {} @ HMP -10s w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，3 x {} @ 半馬配速 -10s，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 3 x {} @ MP - 10s w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，3 x {} @ 馬拉松配速 -10s，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 4 x {} @ 10k pace w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，4 x {} @ 10k 配速，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 4 x {} @ HMP -10s w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，4 x {} @ 半馬配速 -10s，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 4 x {} @ MP - 10s w. 800m jog rest, {} Cool Down, ({})": "{} 熱身，4 x {} @ 馬拉松配速 -10s，800m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 6 x {} @ 10k pace w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，6 x {} @ 10k 配速，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 6 x {} @ HMP -10s w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，6 x {} @ 半馬配速 -10s，400m 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 6 x {} @ MP - 10s w. 400m jog rest, {} Cool Down, ({})": "{} 熱身，6 x {} @ 馬拉松配速 -10s，400m 慢跑恢復，{} 緩和，（{}）",
+
+  // Speed: variable-distance intervals with variable jog rest [5 tokens: WU, dist, jog-dist, CD, total]
+  "{} Warm Up, 2 x {} @ 10k pace w. {} jog rest, {} Cool Down, ({})": "{} 熱身，2 x {} @ 10k 配速，{} 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 2 x {} @ HMP -10s w. {} jog rest, {} Cool Down, ({})": "{} 熱身，2 x {} @ 半馬配速 -10s，{} 慢跑恢復，{} 緩和，（{}）",
+  "{} Warm Up, 2 x {} @ MP - 10s w. {} jog rest, {} Cool Down, ({})": "{} 熱身，2 x {} @ 馬拉松配速 -10s，{} 慢跑恢復，{} 緩和，（{}）",
+
+  // Tempo @ Goal MP [4 tokens: WU, tempo-dist, CD, total]
+  "{} Warm Up, {} Tempo @ Goal MP, {} Cool Down, ({})": "{} 熱身，{} 節奏跑 @ 目標馬拉松配速，{} 緩和，（{}）",
+
+  // HMP tempo [3 or 4 tokens]
+  "{} Warm Up, {} @ HMP, {} Cool Down": "{} 熱身，{} @ 半馬配速，{} 緩和",
+  "{} Warm Up, {} @ HMP, {} Cool Down, ({})": "{} 熱身，{} @ 半馬配速，{} 緩和，（{}）",
+
+  // 10k pace without total [3 tokens: WU, dist, CD]
+  "{} Warm Up, 4 x {} @ 10k pace w. 800m jog rest, {} Cool Down": "{} 熱身，4 x {} @ 10k 配速，800m 慢跑恢復，{} 緩和",
 };
