@@ -1,5 +1,7 @@
 import * as moo from "moo";
 import { Week, DayDetails, Units } from "types/app";
+import type { Language } from "../i18n";
+import { translateTitle } from "./workoutI18n";
 
 export function kmToMiles(value: number): number {
   return value * 0.62137;
@@ -121,17 +123,23 @@ function handle_conversions(input: string, from: Units, to: Units): string {
   return result;
 }
 
-export function renderStr(input: string, from: Units, to: Units): string {
-  return handle_conversions(input, from, to);
+export function renderStr(
+  input: string,
+  from: Units,
+  to: Units,
+  lang: Language = "en",
+): string {
+  return handle_conversions(translateTitle(input, lang), from, to);
 }
 
 export function render(
   input: DayDetails,
   from: Units,
   to: Units,
+  lang: Language = "en",
 ): [string, string] {
   // [title, desc]
-  let title = handle_conversions(input.title, from, to);
-  let desc = handle_conversions(input.desc, from, to);
+  let title = handle_conversions(translateTitle(input.title, lang), from, to);
+  let desc = handle_conversions(translateTitle(input.desc, lang), from, to);
   return [title, desc];
 }

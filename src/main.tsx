@@ -9,10 +9,13 @@ import { HTML5toTouch } from "rdndmb-html5-to-touch";
 import { QueryParamProvider } from "use-query-params";
 import { WindowHistoryAdapter } from "use-query-params/adapters/window";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { I18nextProvider } from "react-i18next";
+import i18n from "./i18n";
 import About from "./About";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <I18nextProvider i18n={i18n}>
     <DndProvider options={HTML5toTouch}>
       <QueryParamProvider adapter={WindowHistoryAdapter}>
           <div className="app">
@@ -27,5 +30,6 @@ createRoot(document.getElementById("root")!).render(
           </div>
       </QueryParamProvider>
     </DndProvider>
+    </I18nextProvider>
   </StrictMode>,
 );

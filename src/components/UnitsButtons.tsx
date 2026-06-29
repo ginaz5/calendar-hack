@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { IconContext } from "react-icons";
 import { Radio } from "./Radios";
 import { Units } from "types/app";
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const UnitsButtons = ({ units, unitsChangeHandler }: Props) => {
+  const { t } = useTranslation();
   const changeCb = (event: React.FormEvent<HTMLInputElement>) => {
     const newSelection = "mi" === event.currentTarget.value ? "mi" : "km";
     unitsChangeHandler(newSelection);
@@ -21,7 +23,7 @@ const UnitsButtons = ({ units, unitsChangeHandler }: Props) => {
           id="radio-mi"
           name="radio-units"
           value="mi"
-          labelTxt="Mi"
+          labelTxt={t("units.mi")}
           changeCb={changeCb}
           currentValue={units}
         />
@@ -29,7 +31,7 @@ const UnitsButtons = ({ units, unitsChangeHandler }: Props) => {
           id="radio-km"
           name="radio-units"
           value="km"
-          labelTxt="Km"
+          labelTxt={t("units.km")}
           changeCb={changeCb}
           currentValue={units}
         />

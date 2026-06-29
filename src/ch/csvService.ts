@@ -3,28 +3,30 @@ import { RacePlan } from "./dategrid";
 import { getWeekDistance, render, renderDist } from "./rendering";
 import { Units } from "types/app";
 import { getDaysHeader, WeekStartsOn } from "./datecalc";
+import i18n, { Language } from "../i18n";
 
 
-export function toCsv(plan: RacePlan, units: Units, weekStartsOn: WeekStartsOn): string | undefined {
+export function toCsv(plan: RacePlan, units: Units, weekStartsOn: WeekStartsOn, lang: Language = "en"): string | undefined {
+    const t = i18n.getFixedT(lang, "ui");
     // one line per week, one column per day with description of workout
     const daysOfWeek = getDaysHeader(weekStartsOn)
-    const header = ["Week", "Distance"];
+    const header = [t("export.colWeek"), t("export.colDistance")];
     for (const dayOfWeek of daysOfWeek) {
-      header.push(dayOfWeek);
+      header.push(t(`days.${dayOfWeek}`));
     }
     const rows = [
       header,
     ];
-  
+
     let weeks = plan.dateGrid.weeks;
     for (let i = 0; i < weeks.length; i++) {
       const row: string[] = [];
       const currWeek = weeks[i];
       const distance = getWeekDistance(currWeek, units);
       if (i === weeks.length - 1) {
-        row.push("Final Training Week!");
+        row.push(t("export.finalWeek"));
       } else {
-        row.push(`Training Week ${1 + i}`);
+        row.push(t("export.trainingWeek", { num: 1 + i }));
       }
       if (distance[0] > 0) {
         row.push(renderDist(distance, units, units));
@@ -36,7 +38,7 @@ export function toCsv(plan: RacePlan, units: Units, weekStartsOn: WeekStartsOn):
         const currWorkout = currWeek.days[j];
         let date = format(currWorkout.date, 'yyyy-MM-dd');
         if (currWorkout.event) {
-          let [title, desc] = render(currWorkout.event, plan.sourceUnits, units);
+          let [title, desc] = render(currWorkout.event, plan.sourceUnits, units, lang);
           let text = date + ": " + title;
           desc = desc.replace(/(\r\n|\n|\r)/gm, "\n");
           if (desc.replace(/\s/g, "") !== "") {

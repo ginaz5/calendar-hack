@@ -1,8 +1,11 @@
+import { useTranslation } from "react-i18next";
+
 const Footer = () => {
+  const { t } = useTranslation();
   return (
     <div className="footer">
-        No Ads. No Tracking.<br />
-        contact: <a href="mailto:run@defy.org">email</a> / <a rel="me" href="https://sfba.social/@nanreh">mastodon</a>
+        {t("footer.noAds")}<br />
+        {t("footer.contact")} <a href="mailto:run@defy.org">{t("footer.email")}</a> / <a rel="me" href="https://sfba.social/@nanreh">{t("footer.mastodon")}</a>
     </div>
   )
 }

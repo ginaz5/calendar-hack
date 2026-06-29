@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { DragHandle } from "./DragHandle";
 import { useDrop, useDrag } from "react-dnd";
 import { ItemTypes } from "../ch/ItemTypes";
@@ -16,6 +17,7 @@ export const DayOfWeekHeader = ({
   setSelectedDow,
   setHoveringDow,
 }: Props) => {
+  const { t } = useTranslation();
   const canSwapWith = (other: dayOfWeek) => {
     return dow !== other;
   };
@@ -72,7 +74,7 @@ export const DayOfWeekHeader = ({
           <div ref={dragPreview}>
             <div className="day-header" ref={drag}>
               <DragHandle viewBox="0 0 32 36" />
-              <div>{dow}</div>
+              <div>{t(`days.${dow}`)}</div>
             </div>
           </div>
         </div>

@@ -7,13 +7,19 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/playwright/.cache
 
 # production
 /dist
 
 # misc
 .vscode
+.idea
+.openspec-cron
 .DS_Store
+CLAUDE.md
 .env.local
 .env.development.local
 .env.test.local
